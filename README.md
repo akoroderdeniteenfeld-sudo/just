@@ -5862,9 +5862,15 @@ and checking the program's stdout, stderr, and exit code.
    implementations or syntaxes, make sure to nail down the details in the
    issue.
 
-3. Clone `just` and start hacking. The best workflow is to have the code you're
-   working on in an editor alongside a job that re-runs tests whenever a file
-   changes. You can run such a job by installing
+3. Clone `just` and install [cargo-limit](https://github.com/cargo-limit/cargo-limit)
+   with `cargo install cargo-limit`. It provides `lrun`, `ltest`, and `lcheck`,
+   which are used by development recipes such as `just build-book` and
+   `just test`. To install the full set of development tools, run
+   `just install-dev-deps`.
+
+   The best workflow is to have the code you're working on in an editor
+   alongside a job that re-runs tests whenever a file changes. You can run such
+   a job by installing
    [cargo-watch](https://github.com/watchexec/cargo-watch) with `cargo install
    cargo-watch` and running `just watch test`.
 
